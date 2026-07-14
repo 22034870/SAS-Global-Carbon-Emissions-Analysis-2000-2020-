@@ -1,0 +1,178 @@
+
+PROC CONTENTS
+-------------------------------------------------------------------------------
+
+Data Set Name: gasg.CO2_Emissions
+Observations:  23
+Variables:     10
+
+Variables (in alphabetical order):
+
+  #  Variable      Type    Len  Format  Label
+---  ------------  ----  -----  ------  -----
+  1  Bunker_Fuels   Num      8          
+  2  Cement_Prod    Num      8          
+  3  Gas_Flaring    Num      8          
+  4  Gas_Fuel       Num      8          
+  5  Liquid_Fuel    Num      8          
+  6  Nation        Char     49          
+  7  Per_Capita     Num      8          
+  8  Solid_Fuel     Num      8          
+  9  Total_CO2      Num      8          
+ 10  Year           Num      8          
+
+-------------------------------------------------------------------------------
+
+                                        Count of Missing Values Before Cleaning
+
+                                                  The MEANS Procedure
+
+ Variable       N Miss        N
+ ------------------------------
+ Total_CO2           0       23
+ Solid_Fuel          0       23
+ Liquid_Fuel         0       23
+ Gas_Fuel            0       23
+ Cement_Prod         0       23
+ Gas_Flaring         1       22
+ Per_Capita          0       23
+ Bunker_Fuels        0       23
+ ------------------------------
+
+                                         Count of Missing Values After Cleaning
+
+                                                  The MEANS Procedure
+
+ Variable       N Miss        N
+ ------------------------------
+ Total_CO2           0       23
+ Solid_Fuel          0       23
+ Liquid_Fuel         0       23
+ Gas_Fuel            0       23
+ Cement_Prod         0       23
+ Gas_Flaring         1       22
+ Per_Capita          0       23
+ Bunker_Fuels        0       23
+ ------------------------------
+
+                                       Identification of Negative Numeric Values
+
+                                                  The MEANS Procedure
+
+ Variable         Minimum        Maximum           Mean
+ ------------------------------------------------------
+ Total_CO2       12000.00     2800000.00      587347.83
+ Solid_Fuel        100.00     1900000.00      335345.65
+ Liquid_Fuel     -3000.00      560000.00      155195.65
+ Gas_Fuel         3200.00      350000.00       72213.04
+ Cement_Prod       100.00      120000.00       17586.96
+ Gas_Flaring       200.00       40000.00        4270.45
+ Per_Capita          0.29          16.20           4.39
+ Bunker_Fuels      400.00       11000.00        3634.78
+ Year             2000.00        2020.00        2009.57
+ ------------------------------------------------------
+
+                                Identification of Negative Liquid_Fuel Emissions Values
+
+  Obs   Nation  Year  Liquid_Fuel
+    1  QATAR    2010        -3000
+    2  QATAR    2000         8500
+    3  KUWAIT   2000        11000
+    4  QATAR    2020        12000
+    5  KUWAIT   2020        15000
+    6  INDIA    2000        45000
+    7  BRAZIL   2000        55000
+    8  FRANCE   2000        55000
+    9  GERMANY  2020        60000
+   10  GERMANY  2010        65000
+
+... 13 more observations (showing 10 of 23)
+
+                                            Verification of All Minimums > 0
+
+                                                  The MEANS Procedure
+
+ Variable         Minimum        Maximum           Mean
+ ------------------------------------------------------
+ Total_CO2       12000.00     2800000.00      587347.83
+ Solid_Fuel        100.00     1900000.00      335345.65
+ Liquid_Fuel         0.00      560000.00      155326.09
+ Gas_Fuel         3200.00      350000.00       72213.04
+ Cement_Prod       100.00      120000.00       17586.96
+ Gas_Flaring       200.00       40000.00        4270.45
+ Per_Capita          0.29          16.20           4.39
+ Bunker_Fuels      400.00       11000.00        3634.78
+ Year             2000.00        2020.00        2009.57
+ ------------------------------------------------------
+
+                                       Post Cleaned Liquid_Fuel Emissions Values
+
+  Obs   Nation  Year  Liquid_Fuel
+    1  QATAR    2010            0
+    2  QATAR    2000         8500
+    3  KUWAIT   2000        11000
+    4  QATAR    2020        12000
+    5  KUWAIT   2020        15000
+    6  INDIA    2000        45000
+    7  BRAZIL   2000        55000
+    8  FRANCE   2000        55000
+    9  GERMANY  2020        60000
+   10  GERMANY  2010        65000
+
+... 13 more observations (showing 10 of 23)
+
+                                   Verification of Duplicate Entries for Nation-Year
+
+No observations in dataset.
+
+                                   Identification of Mathematical Error for Total_CO2
+
+  Obs   Nation  Year  Total_CO2  Calculated_Total  Difference
+    1  BRAZIL   2010     110000            110200        -200
+    2  BRAZIL   2020     130000            130400        -400
+    3  FRANCE   2000     105000            104700         300
+    4  GERMANY  2000     230000            229300         700
+    5  GERMANY  2010     210000            209050         950
+    6  GERMANY  2020     180000            176500        3500
+    7  INDIA    2000     300000            305500       -5500
+    8  INDIA    2010     560000            556000        4000
+    9  INDIA    2020     720000            716500        3500
+   10  JAPAN    2000     320000            318500        1500
+   11  JAPAN    2020     300000            297900        2100
+   12  KUWAIT   2020      25000             24800         200
+   13  QATAR    2000      12000             12300        -300
+   14  QATAR    2010      22000              7350       14650
+   15  QATAR    2020      30000             22800        7200
+   16  USA      2000    1450000           1440000       10000
+   17  USA      2010    1500000           1490000       10000
+   18  USA      2020    1300000           1288000       12000
+
+                                                 Final Cleaned Dataset
+
+
+PROC CONTENTS
+-------------------------------------------------------------------------------
+
+Data Set Name: gasg.CO2_Final
+Observations:  23
+Variables:     10
+
+Variables (in alphabetical order):
+
+  #  Variable      Type    Len  Format    Label
+---  ------------  ----  -----  --------  -----
+  1  Bunker_Fuels   Num      8            
+  2  Cement_Prod    Num      8            
+  3  Gas_Flaring    Num      8            
+  4  Gas_Fuel       Num      8            
+  5  Liquid_Fuel    Num      8            
+  6  Nation        Char     49            
+  7  Per_Capita     Num      8  BEST12.2  
+  8  Solid_Fuel     Num      8            
+  9  Total_CO2      Num      8            
+ 10  Year           Num      8            
+
+-------------------------------------------------------------------------------
+
+                                                 Final Cleaned Dataset
+

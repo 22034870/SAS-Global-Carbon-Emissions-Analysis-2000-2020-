@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_carbon_emissions_pipeline",
+  "source_file": "Group Assignment Code.sas",
+  "source_blob_sha": "90a0ec42fd0861487e492dfcbc3e0c075a76fcf1",
+  "source_commit": "6c656d2fd0b61165cf7c7df13ee79b1b53882b3c",
+  "notes": "Full CO2-emissions data-prep + analytics pipeline (year filter, missing/negative/duplicate cleaning, logic check, then PROC MEANS/SORT/SGPLOT for three research questions). The upstream libname reads an external XLSX at a SAS-Studio path; autoexec.sas maps gasg to WORK and builds a 26-row mock gasg.sheet1 with the workbook's exact truncated column literals. One inline star-comment between WHERE and BY inside a PROC SORT was rewritten as a block comment so the pipeline runs top-to-bottom; all analysis logic is unchanged. Produces 18 datasets and all three SGPLOT figures."
+}
