@@ -1,0 +1,14 @@
+{
+  "_captured_at": "2026-07-14T09:24:41Z",
+  "_captured_run_id": "r_23d100b3ddd242829430caf9feb2ca9b",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Wrote gasg.CO2_Emissions (23 rows, 10 columns).",
+    "NOTE: Output dataset Global_Trend has 4 observations and 4 variables.",
+    "NOTE: Output dataset Nation_Total has 10 observations and 4 variables.",
+    "NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg"
+  ],
+  "log_does_not_contain": ["ERROR:", "[JENNER-ERROR"],
+  "diagnostics": {"parse_warnings": [], "runtime_warnings": []}
+}
